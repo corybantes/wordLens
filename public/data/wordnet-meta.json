@@ -1,0 +1,12 @@
+{
+  "version": "wordnet-3.1-wordlens-2",
+  "datasetName": "WordNet 3.1",
+  "license": "WordNet 3.0/3.1 License (Princeton University)",
+  "attribution": "WordNet 3.1 lexical database. WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved.",
+  "wordCount": 147478,
+  "synsetCount": 117791,
+  "uncompressedBytes": 14831669,
+  "compressedBytes": 4757685,
+  "sha256": "14b4ee40263a92ca7eada1b01d6724d782bdf1114620a7e0d41e19d33a4a9aeb",
+  "builtAt": "2026-12-30T07:01:21.623Z"
+}

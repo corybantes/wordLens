@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WordLens</title>
+    <link rel="stylesheet" href="../styles/common.css" />
+    <style>
+      html,
+      body {
+        width: 368px;
+        min-height: 280px;
+        max-height: 540px;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--wl-bg, #ffffff);
+        color: var(--wl-text, #0f172a);
+      }
+
+      .wl-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--wl-border);
+        background-color: var(--wl-surface);
+      }
+
+      .wl-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .wl-topbar-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .wl-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--wl-text-secondary);
+        cursor: pointer;
+      }
+
+      .wl-search-form {
+        display: flex;
+        gap: 6px;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--wl-border);
+        background-color: var(--wl-bg);
+      }
+
+      .wl-search-input {
+        flex: 1;
+        padding: 7px 10px;
+        border: 1px solid var(--wl-border);
+        border-radius: 6px;
+        background-color: var(--wl-surface);
+        color: var(--wl-text);
+        font-size: 13.5px;
+      }
+
+      .wl-main {
+        flex: 1;
+        padding: 12px 14px 14px;
+        overflow-y: auto;
+        background-color: var(--wl-bg);
+      }
+
+      .wl-statusbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7px 14px;
+        border-top: 1px solid var(--wl-border);
+        background-color: var(--wl-surface);
+        font-size: 11.5px;
+        color: var(--wl-text-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wl-topbar">
+      <div class="wl-brand">
+        <span>WordLens</span>
+      </div>
+      <div class="wl-topbar-controls">
+        <label class="wl-switch">
+          <input id="toggle-enabled" type="checkbox" checked />
+          <span id="enabled-label">Active</span>
+        </label>
+        <button id="open-options" class="wl-btn" type="button">Settings</button>
+      </div>
+    </header>
+
+    <form id="search-form" class="wl-search-form" autocomplete="off">
+      <input
+        id="search-input"
+        class="wl-search-input"
+        type="search"
+        placeholder="Look up an English word or phrase…"
+        aria-label="English word or phrase to define"
+      />
+      <button class="wl-btn wl-btn-primary" type="submit">Define</button>
+    </form>
+
+    <main id="result-container" class="wl-main" aria-live="polite"></main>
+
+    <footer class="wl-statusbar">
+      <span id="source-mode-status">Mode: Auto</span>
+      <span id="offline-status">Offline dict: Checking…</span>
+    </footer>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

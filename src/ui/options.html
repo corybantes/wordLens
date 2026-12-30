@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WordLens Settings</title>
+    <link rel="stylesheet" href="../styles/common.css" />
+    <style>
+      .wl-page {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 28px 20px 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .wl-page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--wl-border);
+        padding-bottom: 16px;
+      }
+
+      .wl-page-title {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      .wl-page-subtitle {
+        margin: 4px 0 0;
+        color: var(--wl-text-secondary);
+        font-size: 13.5px;
+      }
+
+      .wl-card {
+        background: var(--wl-surface);
+        border: 1px solid var(--wl-border);
+        border-radius: 10px;
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .wl-card-title {
+        margin: 0;
+        font-size: 15.5px;
+        font-weight: 700;
+      }
+
+      .wl-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 10px;
+        border-top: 1px solid var(--wl-border);
+      }
+
+      .wl-row:first-of-type {
+        padding-top: 0;
+        border-top: none;
+      }
+
+      .wl-row-label {
+        font-weight: 600;
+        font-size: 13.5px;
+      }
+
+      .wl-row-desc {
+        margin: 2px 0 0;
+        font-size: 12.5px;
+        color: var(--wl-text-secondary);
+      }
+
+      .wl-select {
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1px solid var(--wl-border);
+        background: var(--wl-bg);
+        color: var(--wl-text);
+        min-width: 210px;
+      }
+
+      .wl-actions-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .wl-kv-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 10px;
+        background: var(--wl-bg);
+        border: 1px solid var(--wl-border);
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 12.5px;
+      }
+
+      .wl-kv-label {
+        color: var(--wl-text-muted);
+        display: block;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .wl-kv-value {
+        font-weight: 600;
+        word-break: break-word;
+      }
+
+      .wl-toast {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        padding: 9px 14px;
+        border-radius: 8px;
+        background: var(--wl-text);
+        color: var(--wl-bg);
+        font-size: 13px;
+        box-shadow: var(--wl-shadow);
+        display: none;
+      }
+
+      .wl-legal-list {
+        margin: 0;
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--wl-text-secondary);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wl-page">
+      <header class="wl-page-header">
+        <div>
+          <h1 class="wl-page-title">WordLens Settings</h1>
+          <p class="wl-page-subtitle">
+            Configure activation methods, presentation mode, online/offline dictionary behavior, and
+            local storage.
+          </p>
+        </div>
+        <button id="reset-defaults" class="wl-btn" type="button">Reset defaults</button>
+      </header>
+
+      <!-- General & Activation Methods -->
+      <section class="wl-card">
+        <h2 class="wl-card-title">Activation Methods</h2>
+
+        <div class="wl-row">
+          <div>
+            <label class="wl-row-label" for="setting-enabled">Enable WordLens</label>
+            <p class="wl-row-desc">Master toggle to pause or resume all dictionary lookups.</p>
+          </div>
+          <input id="setting-enabled" type="checkbox" />
+        </div>
+
+        <div class="wl-row">
+          <div>
+            <label class="wl-row-label" for="setting-act-keyboard"
+              >Keyboard shortcut (Alt+Shift+D)</label
+            >
+            <p class="wl-row-desc">
+              Look up selected text with a keyboard shortcut. Customize the shortcut in your
+              browser's extension shortcut settings (<code>about:addons</code> in Firefox,
+              <code>chrome://extensions/shortcuts</code> in Chrome, or
+              <code>edge://extensions/shortcuts</code> in Edge).
+            </p>
+          </div>
+          <input id="setting-act-keyboard" type="checkbox" />
+        </div>
+
+        <div class="wl-row">
+          <div>
+            <label class="wl-row-label" for="setting-act-context"
+              >Context menu (“Define selection”)</label
+            >
+            <p class="wl-row-desc">
+              Adds “Define selection” to the right-click menu. Recommended when reading PDFs in
+              Firefox's built-in PDF viewer.
+            </p>
+          </div>
+          <input id="setting-act-context" type="checkbox" />
+        </div>
+
+        <div class="wl-row">
+          <div>
+            <label class="wl-row-label" for="setting-act-icon">Selection icon</label>
+            <p class="wl-row-desc">
+              Displays a compact WordLens button near selected words. Clicking the icon triggers a
+              lookup; simply highlighting text never sends requests.
+            </p>
+          </div>
+          <input id="setting-act-icon" type="checkbox" />
+        </div>
+      </section>
+
+      <!-- Presentation & Display -->
+      <section class="wl-card">
+        <h2 class="wl-card-title">Definition Presentation &amp; Display</h2>
+
+        <div class="wl-row">
+          <div>
+            <label class="wl-row-label" for="setting-presentation">Presentation mode</label>
+            <p class="wl-row-desc">
+              Floating popup is the default on webpages. On restricted browser pages and built-in
+              PDF viewers, WordLens automatically falls back to the sidebar or toolbar popup.
+            </p>
+          </div>
+          <select id="setting-presentation" class="wl-select">
+            <option value="floating">Floating popup (Default)</option>
+            <option value="sidebar">Extension sidebar</option>
+            <option value="popup">Toolbar popup</option>
+          </select>
+        </div>
+
+        <div class="wl-row">
+          <div>
+            <label class="wl-row-label" for="setting-theme">Appearance theme</label>
+            <p class="wl-row-desc">Match your operating system theme or force light/dark mode.</p>
+          </div>
+          <select id="setting-theme" class="wl-select">
+            <option value="system">System default</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+
+        <div class="wl-row">
+          <div>
+            <label class="wl-row-label" for="setting-max-defs"
+              >Definitions per part of speech</label
+            >
+            <p class="wl-row-desc">
+              Prioritize concise primary definitions; extra meanings remain expandable.
+            </p>
+          </div>
+          <select id="setting-max-defs" class="wl-select">
+            <option value="1">1 (Most concise)</option>
+            <option value="2">2 (Recommended)</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+
+        <div class="wl-row">
+          <div>
+            <label class="wl-row-label" for="setting-show-phonetics"
+              >Show phonetic transcription</label
+            >
+            <p class="wl-row-desc">Display IPA phonetics when provided by the dictionary source.</p>
+          </div>
+          <input id="setting-show-phonetics" type="checkbox" />
+        </div>
+
+        <div class="wl-row">
+          <div>
+            <label class="wl-row-label" for="setting-show-audio"
+              >Show pronunciation audio button</label
+            >
+            <p class="wl-row-desc">
+              Play pronunciation clips when an HTTPS audio URL is available.
+            </p>
+          </div>
+          <input id="setting-show-audio" type="checkbox" />
+        </div>
+
+        <div class="wl-row">
+          <div>
+            <label class="wl-row-label" for="setting-show-examples">Show usage examples</label>
+            <p class="wl-row-desc">Display concise example sentences under definitions.</p>
+          </div>
+          <input id="setting-show-examples" type="checkbox" />
+        </div>
+
+        <div class="wl-row">
+          <div>
+            <label class="wl-row-label" for="setting-show-synonyms">Show synonyms</label>
+            <p class="wl-row-desc">Display clickable synonym pills when available.</p>
+          </div>
+          <input id="setting-show-synonyms" type="checkbox" />
+        </div>
+
+        <div class="wl-row">
+          <div>
+            <label class="wl-row-label" for="setting-show-attribution"
+              >Show source attribution</label
+            >
+            <p class="wl-row-desc">
+              Display dictionary source and license attribution in definitions.
+            </p>
+          </div>
+          <input id="setting-show-attribution" type="checkbox" />
+        </div>
+      </section>
+
+      <!-- Dictionary Sources -->
+      <section class="wl-card">
+        <h2 class="wl-card-title">Dictionary Sources (Online &amp; Offline)</h2>
+
+        <div class="wl-row">
+          <div>
+            <label class="wl-row-label" for="setting-dict-source">Lookup strategy</label>
+            <p class="wl-row-desc">
+              Choose how WordLens combines online dictionary lookups with the local offline WordNet
+              database. In Offline-only mode, zero external requests are ever sent.
+            </p>
+          </div>
+          <select id="setting-dict-source" class="wl-select">
+            <option value="auto">Automatic (Recommended)</option>
+            <option value="online-first">Online-first (fallback to offline)</option>
+            <option value="online-with-fallback">Online and offline fallback</option>
+            <option value="offline-only">Offline-only (Zero network requests)</option>
+          </select>
+        </div>
+
+        <div class="wl-row">
+          <div>
+            <label class="wl-row-label" for="setting-online-provider"
+              >Online dictionary provider</label
+            >
+            <p class="wl-row-desc">Free, keyless Wiktionary-based JSON API used when online.</p>
+          </div>
+          <select id="setting-online-provider" class="wl-select">
+            <option value="free-dictionary-api">Free Dictionary API (dictionaryapi.dev)</option>
+            <option value="freedictionaryapi-com">FreeDictionaryAPI.com</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Offline Dictionary Status & Updates -->
+      <section class="wl-card">
+        <h2 class="wl-card-title">Offline Dictionary Dataset</h2>
+        <p class="wl-row-desc">
+          WordLens bundles a compressed WordNet 3.1 lexical database directly inside the extension
+          and indexes it locally in IndexedDB. It works with zero internet connectivity and is
+          separate from the temporary online lookup cache.
+        </p>
+
+        <div class="wl-kv-grid">
+          <div>
+            <span class="wl-kv-label">Status</span>
+            <span id="offline-state" class="wl-kv-value">Checking…</span>
+          </div>
+          <div>
+            <span class="wl-kv-label">Dataset</span>
+            <span id="offline-dataset" class="wl-kv-value">—</span>
+          </div>
+          <div>
+            <span class="wl-kv-label">Indexed Words</span>
+            <span id="offline-words" class="wl-kv-value">—</span>
+          </div>
+          <div>
+            <span class="wl-kv-label">Synsets</span>
+            <span id="offline-synsets" class="wl-kv-value">—</span>
+          </div>
+          <div>
+            <span class="wl-kv-label">Version</span>
+            <span id="offline-version" class="wl-kv-value">—</span>
+          </div>
+          <div>
+            <span class="wl-kv-label">Integrity (SHA-256)</span>
+            <span id="offline-sha" class="wl-kv-value">—</span>
+          </div>
+        </div>
+
+        <div class="wl-actions-row">
+          <button id="rebuild-offline" class="wl-btn" type="button">
+            Verify / Rebuild Bundled Dictionary
+          </button>
+          <label class="wl-btn" for="import-offline-file" style="cursor: pointer">
+            Update from JSON Pack…
+          </label>
+          <input id="import-offline-file" type="file" accept=".json,application/json" hidden />
+        </div>
+      </section>
+
+      <!-- Cache Management -->
+      <section class="wl-card">
+        <h2 class="wl-card-title">Online Lookup Cache</h2>
+        <p class="wl-row-desc">
+          Successful online lookups are cached locally for 7 days (up to 300 entries) to reduce
+          network requests. Clearing this cache does not remove the permanent offline dictionary.
+        </p>
+        <div class="wl-kv-grid">
+          <div>
+            <span class="wl-kv-label">Cached Online Entries</span>
+            <span id="cache-count" class="wl-kv-value">0</span>
+          </div>
+          <div>
+            <span class="wl-kv-label">Estimated Cache Size</span>
+            <span id="cache-bytes" class="wl-kv-value">0 KB</span>
+          </div>
+        </div>
+        <div class="wl-actions-row">
+          <button id="clear-cache" class="wl-btn" type="button">Clear Online Lookup Cache</button>
+        </div>
+      </section>
+
+      <!-- Sources, Attribution & Privacy -->
+      <section class="wl-card">
+        <h2 class="wl-card-title">Dictionary Sources, Attribution &amp; Privacy</h2>
+        <ul class="wl-legal-list">
+          <li>
+            <strong>WordLens Original Code — MIT License:</strong> WordLens's own source code,
+            stylesheets, build scripts, and original icons are licensed under the MIT License (see
+            bundled <code>LICENSE</code>). Third-party components and datasets remain under their
+            respective licenses below.
+          </li>
+          <li>
+            <strong>Offline Dictionary — WordNet 3.1:</strong> WordNet 3.0 Copyright 2006 by
+            Princeton University. All rights reserved. Distributed under the Princeton WordNet
+            License (permissive redistribution with copyright notice and disclaimer; see bundled
+            <code>data/WORDNET_LICENSE.txt</code>).
+          </li>
+          <li>
+            <strong>Online Provider 1 — Free Dictionary API (dictionaryapi.dev):</strong>
+            Definitions derived from Wiktionary under Creative Commons Attribution-ShareAlike (CC
+            BY-SA 3.0 / 4.0); audio clips licensed under Wikimedia Commons terms.
+          </li>
+          <li>
+            <strong>Online Provider 2 — FreeDictionaryAPI.com:</strong> Definitions derived from
+            Wiktionary under CC BY-SA 4.0 with attribution to FreeDictionaryAPI.com and source
+            Wiktionary entries.
+          </li>
+          <li>
+            <strong>Cross-Browser Runtime — webextension-polyfill:</strong> Copyright Mozilla,
+            licensed under the
+            <a
+              href="https://www.mozilla.org/en-US/MPL/2.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Mozilla Public License 2.0 (MPL-2.0)</a
+            >. Source code available at
+            <a
+              href="https://github.com/mozilla/webextension-polyfill"
+              target="_blank"
+              rel="noopener noreferrer"
+              >github.com/mozilla/webextension-polyfill</a
+            >
+            (see bundled <code>THIRD_PARTY_NOTICES.txt</code>).
+          </li>
+          <li>
+            <strong>Privacy Statement:</strong> WordLens does not collect browsing history, user
+            accounts, analytics, or page contents. Selected text is never transmitted passively.
+            Only when you explicitly trigger an online lookup is the normalized word or short phrase
+            sent over HTTPS to your chosen dictionary provider. In Offline-only mode, WordLens makes
+            zero external network requests.
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div id="toast" class="wl-toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

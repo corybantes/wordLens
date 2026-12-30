@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WordLens E2E Test Fixture</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 720px;
+        margin: 40px auto;
+        line-height: 1.7;
+        padding: 0 20px;
+      }
+      .sample-box {
+        padding: 16px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        margin-bottom: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>WordLens Browser Verification Fixture</h1>
+
+    <section class="sample-box">
+      <h2>Standard Words &amp; Phrases</h2>
+      <p id="single-word">ephemeral</p>
+      <p id="offline-word">algorithm</p>
+      <p id="phrase-word">ice cream</p>
+      <p id="inflected-word">stories</p>
+      <p id="special-chars">“serendipity”!</p>
+      <p id="long-paragraph">
+        This is a deliberately long paragraph containing many English words so that highlighting the entire sentence should not trigger the selection icon automatically.
+      </p>
+    </section>
+
+    <section class="sample-box">
+      <h2>Dynamic Content</h2>
+      <button id="add-dynamic" type="button">Inject dynamic word</button>
+      <div id="dynamic-container"></div>
+    </section>
+
+    <script>
+      document.getElementById('add-dynamic').addEventListener('click', () => {
+        const p = document.createElement('p');
+        p.id = 'dynamic-word';
+        p.textContent = 'ubiquitous';
+        document.getElementById('dynamic-container').appendChild(p);
+      });
+    </script>
+  </body>
+</html>

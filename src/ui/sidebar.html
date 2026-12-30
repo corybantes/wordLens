@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WordLens Sidebar</title>
+    <link rel="stylesheet" href="../styles/common.css" />
+    <style>
+      html,
+      body {
+        height: 100%;
+        background-color: var(--wl-bg, #ffffff);
+        color: var(--wl-text, #0f172a);
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .wl-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--wl-border);
+        background-color: var(--wl-surface);
+      }
+
+      .wl-brand {
+        font-weight: 700;
+        font-size: 15px;
+      }
+
+      .wl-search-form {
+        display: flex;
+        gap: 6px;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--wl-border);
+        background-color: var(--wl-bg);
+      }
+
+      .wl-search-input {
+        flex: 1;
+        padding: 7px 10px;
+        border: 1px solid var(--wl-border);
+        border-radius: 6px;
+        background-color: var(--wl-surface);
+        color: var(--wl-text);
+      }
+
+      .wl-main {
+        flex: 1;
+        padding: 14px;
+        overflow-y: auto;
+        background-color: var(--wl-bg);
+      }
+
+      .wl-statusbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 14px;
+        border-top: 1px solid var(--wl-border);
+        background-color: var(--wl-surface);
+        font-size: 11.5px;
+        color: var(--wl-text-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wl-topbar">
+      <div class="wl-brand">WordLens</div>
+      <button id="open-options" class="wl-btn" type="button">Settings</button>
+    </header>
+
+    <form id="search-form" class="wl-search-form" autocomplete="off">
+      <input
+        id="search-input"
+        class="wl-search-input"
+        type="search"
+        placeholder="Type an English word or phrase…"
+        aria-label="English word or phrase to define"
+      />
+      <button class="wl-btn wl-btn-primary" type="submit">Define</button>
+    </form>
+
+    <main id="result-container" class="wl-main" aria-live="polite"></main>
+
+    <footer class="wl-statusbar">
+      <span id="sidebar-mode">Mode: Auto</span>
+      <span id="sidebar-offline">Offline WordNet ready</span>
+    </footer>
+
+    <script type="module" src="./sidebar.ts"></script>
+  </body>
+</html>
